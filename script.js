@@ -18,7 +18,7 @@ const musik =
   'anugrah.mp3';
 
 let tampilKirimPesan = true;
-let nomorWhatsapp    = '+62997967132';      // isi nomor WA tujuan jika ingin kirim ke WA
+let nomorWhatsapp    = '+6281997967132';      // isi nomor WA tujuan jika ingin kirim ke WA
 let isKlikAudio      = true;
 
 // ── Audio ─────────────────────────────────────────
@@ -47,17 +47,22 @@ const pesanBtn     = document.querySelector('.pesan-btn');
 
 // ── Build paper pages dari array konten ──────────
 // konten[i] = front, konten[i+1] = back
-for (let i = 0; i < konten.length - 1; i++) {
+for (let i = 0; i < konten.length; i += 2) {
+  if (!konten[i + 1]) break;
+
   const paperE = document.createElement('div');
   paperE.classList.add('paper');
+
   paperE.innerHTML = `
     <div class="front">
       <div class="front-content" style="--bg: url('${konten[i]}')"></div>
     </div>
     <div class="back">
       <div class="back-content" style="--bg: url('${konten[i + 1]}')"></div>
-    </div>`;
-  book.append(paperE);
+    </div>
+  `;
+
+  book.appendChild(paperE);
 }
 
 // ── Ambil semua .paper setelah dibuat ─────────────
